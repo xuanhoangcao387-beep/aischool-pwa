@@ -1,43 +1,47 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#075985">
-  <meta name="description" content="AI SCHOOL - học Vật lí 10 ngay cả khi mất kết nối mạng.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css">
-  <title>AI SCHOOL – Học ngoại tuyến</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075985">
+<meta name="description" content="AI SCHOOL - học Vật lí 10 ngay cả khi mất kết nối mạng.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>AI SCHOOL – Học ngoại tuyến</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="logo">AI</span><span>AI SCHOOL<small>Học mọi lúc · kể cả khi mất mạng</small></span></div>
-    <span id="network" class="status">Đang kiểm tra mạng…</span>
-  </header>
-  <main>
-    <section class="welcome">
-      <div><p class="eyebrow">KHU HỌC SINH · BẢN PWA B1</p><h1>Xin chào!</h1><p>Bài luyện đã lưu trên thiết bị. Em có thể mở lại khi ngoại tuyến.</p></div>
-      <button id="install" class="secondary" hidden>Cài ứng dụng</button>
-    </section>
-    <section class="panel identity">
-      <label for="student">Mã học sinh (để gắn bài làm trên thiết bị)</label>
-      <input id="student" maxlength="24" autocomplete="off" placeholder="Ví dụ: HS01">
-      <p class="hint">Bản B1 chỉ lưu mã này trên thiết bị, chưa đăng nhập vào máy chủ AI SCHOOL.</p>
-    </section>
-    <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">LUYỆN TẬP</p><h2>Vật lí 10</h2></div><span class="offline-tag">Dùng được ngoại tuyến</span></div>
-      <div id="questions" class="questions"></div>
-    </section>
-    <section class="panel">
-      <div class="section-head"><div><p class="eyebrow">DỮ LIỆU TRÊN THIẾT BỊ</p><h2>Bài làm đang lưu</h2></div><span id="pending" class="count">0</span></div>
-      <p class="hint">Các câu trả lời được lưu trong bộ nhớ của trình duyệt (IndexedDB). Bản B1 chưa tự gửi về SQLite/Streamlit.</p>
-      <div class="actions"><button id="export" class="primary">Xuất dữ liệu bài làm</button><button id="clear" class="secondary">Xóa dữ liệu trên máy này</button></div>
-      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-    </section>
-    <footer>AI SCHOOL · Bản PWA thử nghiệm B1 · Không thay thế hệ thống nộp bài chính thức.</footer>
-  </main>
-  <script src="app.js"></script>
+<header class="topbar">
+  <div class="brand"><span class="logo">AI</span><span>AI SCHOOL<small>Học mọi lúc · kể cả khi mất mạng</small></span></div>
+  <span id="network" class="status">Đang kiểm tra mạng…</span>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">KHU HỌC SINH · PWA ĐỒNG BỘ</p><h1>Xin chào!</h1><p>Đăng nhập khi có mạng để tải học liệu; sau đó em có thể tiếp tục học khi ngoại tuyến.</p></div>
+    <button id="install" class="secondary" hidden>Cài ứng dụng</button>
+  </section>
+  <section class="panel identity">
+    <label for="student">Mã học sinh</label>
+    <input id="student" maxlength="24" autocomplete="username" placeholder="Ví dụ: hs01">
+    <label for="password">Mật khẩu</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu được giáo viên cấp">
+    <div class="actions"><button id="login" class="primary">Đăng nhập / đồng bộ học liệu</button><button id="logout" class="secondary">Đăng xuất</button></div>
+    <p id="auth-status" class="hint">Chưa đăng nhập máy chủ. Muốn đăng nhập lần đầu cần có mạng.</p>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">LUYỆN TẬP</p><h2 id="lesson-title">Vật lí 10</h2></div><span class="offline-tag">Dùng được ngoại tuyến</span></div>
+    <div id="questions" class="questions"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">DỮ LIỆU TRÊN THIẾT BỊ</p><h2>Bài làm đang lưu</h2></div><span id="pending" class="count">0</span></div>
+    <p class="hint">Bài làm được lưu trên thiết bị trước. Khi có mạng, PWA tự gửi các bài chưa đồng bộ về hệ thống giáo viên.</p>
+    <div class="actions"><button id="sync" class="primary">Đồng bộ ngay</button><button id="export" class="secondary">Xuất dữ liệu dự phòng</button><button id="clear" class="secondary">Xóa dữ liệu trên máy này</button></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+  <footer>AI SCHOOL · PWA ngoại tuyến · Kết quả luyện tập không thay thế điểm chính thức do giáo viên duyệt.</footer>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
